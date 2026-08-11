@@ -2,7 +2,7 @@
 
 Cross-harness skill that walks an agent through building **landing-page motion graphics** with CSS, inline SVG, and SMIL — no GSAP, Framer Motion, Lottie, Rive, or Three.js.
 
-Works out of the box with **Cursor**, **Claude Code**, and **Codex** (same files, junctioned into each skills path).
+Works out of the box with **Cursor**, **Claude Code**, **Codex**, and **OpenCode** (same files, junctioned into each skills path).
 
 Inspired by the [Agent Sidekick](https://agent-sidekick.doublenot-co.workers.dev/) hero orb (CSS) and five-phase loop (SVG + `animateMotion`).
 
@@ -29,6 +29,9 @@ Junctions (same content, one source of truth):
 | Claude Code | `~/.claude/skills/svg-motion/` |
 | Codex (user) | `~/.agents/skills/svg-motion/` |
 | Codex (legacy) | `~/.codex/skills/svg-motion/` |
+| OpenCode (native) | `~/.config/opencode/skills/svg-motion/` |
+
+OpenCode also discovers the Claude/agents junctions above ([docs](https://opencode.ai/docs/skills/)). The native path is linked for first-class listing.
 
 Edits under the Cursor path show up everywhere. Restart / new session if a harness doesn’t list the skill yet.
 
@@ -47,7 +50,8 @@ $src = "$env:USERPROFILE\.cursor\skills\svg-motion"
 foreach ($t in @(
   "$env:USERPROFILE\.claude\skills\svg-motion",
   "$env:USERPROFILE\.agents\skills\svg-motion",
-  "$env:USERPROFILE\.codex\skills\svg-motion"
+  "$env:USERPROFILE\.codex\skills\svg-motion",
+  "$env:USERPROFILE\.config\opencode\skills\svg-motion"
 )) {
   $parent = Split-Path $t -Parent
   New-Item -ItemType Directory -Force -Path $parent | Out-Null
@@ -87,6 +91,18 @@ use svg-motion for this project
 ```
 
 or `$svg-motion` if your Codex UI lists skills that way. Restart Codex after first install if it doesn’t appear.
+
+### OpenCode
+
+OpenCode loads skills via its `skill` tool ([docs](https://opencode.ai/docs/skills/)):
+
+```text
+use svg-motion for this project
+```
+
+or ask it to load the skill named `svg-motion` (equivalent to `skill({ name: "svg-motion" })`).
+
+Also discovered from `~/.claude/skills` / `~/.agents/skills`; native junction is `~/.config/opencode/skills/svg-motion`.
 
 ### Shared phrases (all harnesses)
 

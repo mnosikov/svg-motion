@@ -109,7 +109,7 @@ if ($exampleCount -ge 3) { Ok "examples.md has $exampleCount examples" } else { 
 
 # --- README harness section ---
 $readme = Get-Content (Join-Path $Root "README.md") -Raw
-foreach ($h in @("Claude Code", "Codex", "Cursor", "/svg-motion")) {
+foreach ($h in @("Claude Code", "Codex", "Cursor", "OpenCode", "/svg-motion")) {
   if ($readme -match [regex]::Escape($h)) { Ok "README mentions $h" } else { Fail "README missing $h" }
 }
 

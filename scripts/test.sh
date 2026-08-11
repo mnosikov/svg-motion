@@ -53,7 +53,7 @@ done
 count="$(grep -cE '^## Example ' "$ROOT/examples.md" || true)"
 [[ "$count" -ge 3 ]] && ok "examples.md has $count examples" || bad "examples.md needs >= 3 examples (found $count)"
 
-for h in "Claude Code" Codex Cursor "/svg-motion"; do
+for h in "Claude Code" Codex Cursor OpenCode "/svg-motion"; do
   grep -q "$h" "$ROOT/README.md" && ok "README mentions $h" || bad "README missing $h"
 done
 

@@ -1,4 +1,4 @@
-# Re-link svg-motion into Claude Code + Codex skill paths (Windows).
+# Re-link svg-motion into Claude Code, Codex, and OpenCode skill paths (Windows).
 # Canonical skill lives at ~/.cursor/skills/svg-motion/
 
 $ErrorActionPreference = "Stop"
@@ -10,7 +10,8 @@ if (-not (Test-Path (Join-Path $src "SKILL.md"))) {
 $targets = @(
   (Join-Path $env:USERPROFILE ".claude\skills\svg-motion"),
   (Join-Path $env:USERPROFILE ".agents\skills\svg-motion"),
-  (Join-Path $env:USERPROFILE ".codex\skills\svg-motion")
+  (Join-Path $env:USERPROFILE ".codex\skills\svg-motion"),
+  (Join-Path $env:USERPROFILE ".config\opencode\skills\svg-motion")
 )
 
 foreach ($t in $targets) {
@@ -31,4 +32,4 @@ foreach ($t in $targets) {
   Write-Host "LINKED $t"
 }
 
-Write-Host "Done. Restart Claude Code / Codex if the skill is not listed yet."
+Write-Host "Done. Restart Claude Code / Codex / OpenCode if the skill is not listed yet."

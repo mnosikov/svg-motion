@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 Guided builder for declarative landing motion. Ask, confirm, then ship.
 
-Works in Cursor, Claude Code (`/svg-motion`), and Codex. Prefer each harness’s blocking question tool when available (`AskUserQuestion`, Codex `request_user_input`, etc.); otherwise use numbered choices in chat.
+Works in Cursor, Claude Code (`/svg-motion`), Codex, and OpenCode (`skill` tool → `svg-motion`). Prefer each harness’s blocking question tool when available (`AskUserQuestion`, Codex `request_user_input`, etc.); otherwise use numbered choices in chat.
 
 ## Hard tech contract
 
